@@ -3,12 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { ArrowDownToLine, House, LayoutGrid, Sparkles, UserRound } from "lucide-react";
+import { ArrowDownToLine, House, LayoutGrid, Sparkles, SquareTerminal, UserRound } from "lucide-react";
 import { profile } from "@/lib/data";
 import { OPEN_ASSISTANT } from "./AskButton";
 import { GitHubIcon, LinkedInIcon } from "./icons";
 
-const SECTIONS = ["top", "work", "about"] as const;
+const SECTIONS = ["top", "work", "about", "terminal"] as const;
 
 const item =
   "grid size-11 shrink-0 place-items-center rounded-full text-ink transition-colors hover:bg-zinc-100 focus-visible:outline-2 focus-visible:outline-violet";
@@ -18,7 +18,6 @@ export function Dock() {
   const pathname = usePathname();
   const onHome = pathname === "/";
   const [active, setActive] = useState<(typeof SECTIONS)[number]>("top");
-  const [dev, setDev] = useState(false);
 
   useEffect(() => {
     if (!onHome) return;
@@ -32,12 +31,6 @@ export function Dock() {
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
   }, [onHome]);
-
-  const toggleDev = () => {
-    const next = !dev;
-    setDev(next);
-    document.documentElement.classList.toggle("dev-mode", next);
-  };
 
   const link = (id: (typeof SECTIONS)[number], label: string, Icon: typeof House) => {
     const isActive = onHome && active === id;
@@ -62,10 +55,11 @@ export function Dock() {
       {link("top", "Home", House)}
       {link("work", "Work", LayoutGrid)}
       {link("about", "About", UserRound)}
+      {link("terminal", "Terminal", SquareTerminal)}
       <button
         type="button"
-        aria-label="Ask Byte, my AI assistant"
-        title="Ask Byte"
+        aria-label="Ask Chai, my AI assistant"
+        title="Ask Chai"
         className={item}
         onClick={() => window.dispatchEvent(new CustomEvent(OPEN_ASSISTANT, { detail: {} }))}
       >
@@ -95,24 +89,6 @@ export function Dock() {
         <GitHubIcon className="size-5" />
       </a>
 
-      <span className="mx-1 h-8 w-px bg-zinc-200" aria-hidden />
-
-      <button
-        type="button"
-        role="switch"
-        aria-checked={dev}
-        aria-label="Dev mode: outline every element"
-        title="Dev mode"
-        onClick={toggleDev}
-        className="relative flex h-10 w-[4.6rem] shrink-0 items-center border-[2.5px] border-ink bg-white font-display text-[13px] font-extrabold shadow-[3px_3px_0_#111214] transition active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
-      >
-        <span
-          className={`absolute inset-y-0 w-1/2 bg-ink transition-all duration-300 ${dev ? "left-1/2 bg-violet" : "left-0"}`}
-          aria-hidden
-        />
-        <span className={`relative z-10 w-1/2 text-center ${dev ? "text-zinc-300" : "text-white"}`}>OFF</span>
-        <span className={`relative z-10 w-1/2 text-center ${dev ? "text-white" : "text-zinc-300"}`}>DEV</span>
-      </button>
     </nav>
   );
 }

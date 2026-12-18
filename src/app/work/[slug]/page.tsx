@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import { AskButton } from "@/components/AskButton";
 import { ProjectMock } from "@/components/ProjectMock";
 import { Reveal } from "@/components/Reveal";
-import { Bars, Byte, ScriptLabel, StickerFace } from "@/components/ui";
+import { Bars, Chai, ScriptLabel, StickerFace } from "@/components/ui";
 import { profile, projects, projectThemes } from "@/lib/data";
 
 export function generateStaticParams() {
@@ -181,12 +181,12 @@ export default async function CaseStudy(props: PageProps<"/work/[slug]">) {
               tilt={-1}
               icon={
                 <span className="grid size-8 place-items-center rounded-full border-2 border-ink bg-white">
-                  <Byte className="size-5" />
+                  <Chai className="size-5" steam={false} />
                 </span>
               }
               innerClassName="font-bold"
             >
-              Ask Byte about {p.name}
+              Ask Chai about {p.name}
             </StickerFace>
           </AskButton>
         </Section>

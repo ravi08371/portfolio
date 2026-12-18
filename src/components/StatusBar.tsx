@@ -10,12 +10,35 @@ const fmt = new Intl.DateTimeFormat("en-IN", {
   hour12: true,
 });
 
+const hourFmt = new Intl.DateTimeFormat("en-GB", { timeZone: "Asia/Kolkata", hour: "numeric", hourCycle: "h23" });
+
+// First day as a full stack developer (Geeksynergy, Feb 2023).
+const FIRST_COMMIT = Date.UTC(2023, 1, 1);
+
+function uptime(now: Date) {
+  const months = Math.floor((now.getTime() - FIRST_COMMIT) / (1000 * 60 * 60 * 24 * 30.44));
+  return `${Math.floor(months / 12)}y ${months % 12}m`;
+}
+
+/** One cutting chai roughly every three hours after 7 a.m. Bengaluru time. */
+function cups(now: Date) {
+  const h = Number(hourFmt.format(now));
+  return h < 7 ? 0 : Math.min(6, 1 + Math.floor((h - 7) / 3));
+}
+
 /** Editor-style status strip with a live Bengaluru clock. */
 export function StatusBar() {
   const [time, setTime] = useState<string | null>(null);
+  const [up, setUp] = useState<string | null>(null);
+  const [chai, setChai] = useState<number | null>(null);
 
   useEffect(() => {
-    const tick = () => setTime(fmt.format(new Date()).toUpperCase());
+    const tick = () => {
+      const now = new Date();
+      setTime(fmt.format(now).toUpperCase());
+      setUp(uptime(now));
+      setChai(cups(now));
+    };
     const first = window.setTimeout(tick, 0);
     const id = window.setInterval(tick, 1000);
     return () => {
@@ -33,9 +56,12 @@ export function StatusBar() {
       <span className="mx-auto tabular-nums sm:absolute sm:left-1/2 sm:-translate-x-1/2" suppressHydrationWarning>
         BLR · {time ?? "--:--:-- --"}
       </span>
-      <span className="hidden items-center gap-2 md:flex">
-        <span className="text-zinc-400">main</span>
-        <span className="text-green">✓ build passing</span>
+      <span className="hidden items-center gap-4 md:flex" suppressHydrationWarning>
+        <span title="Time since my first production commit">
+          <span className="text-zinc-400">uptime</span> {up ?? "--"}
+        </span>
+        <span title="Cutting chais today (estimated, scientifically)">☕ ×{chai ?? "-"} today</span>
+        <span className="hidden text-green lg:inline">✓ build passing</span>
       </span>
     </div>
   );

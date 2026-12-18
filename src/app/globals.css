@@ -21,6 +21,9 @@
   --animate-marquee: marquee 38s linear infinite;
   --animate-blink: blink 1.1s steps(1) infinite;
   --animate-bob: bob 3.2s ease-in-out infinite;
+  --animate-steam: steam 2.4s ease-in-out infinite;
+  --animate-pop: pop 0.45s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  --animate-fall: fall 3s linear both;
 
   @keyframes marquee {
     from { transform: translateX(0); }
@@ -32,6 +35,19 @@
   @keyframes bob {
     0%, 100% { transform: translateY(0) rotate(-3deg); }
     50% { transform: translateY(-10px) rotate(3deg); }
+  }
+  @keyframes steam {
+    0% { opacity: 0; transform: translateY(6px); }
+    40% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(-8px); }
+  }
+  @keyframes fall {
+    from { transform: translateY(0) rotate(0); }
+    to { transform: translateY(115vh) rotate(540deg); }
+  }
+  @keyframes pop {
+    from { opacity: 0; transform: scale(0.6) rotate(-8deg); }
+    to { opacity: 1; transform: scale(1) rotate(0); }
   }
 }
 
@@ -89,12 +105,6 @@ body {
   clip-path: polygon(0 18%, 22px 18%, 32px 0, 100% 0, 100% 100%, 0 100%);
 }
 
-/* "Dev mode" toggle in the dock outlines every element, like a CSS debugger */
-html.dev-mode body * {
-  outline: 1px dashed rgb(124 92 250 / 0.45);
-  outline-offset: -1px;
-}
-
 /* Scroll reveal, driven by <Reveal /> */
 .reveal {
   opacity: 0;
@@ -119,6 +129,8 @@ html.dev-mode body * {
   }
   .animate-marquee,
   .animate-bob,
+  .animate-steam,
+  .animate-pop,
   .animate-blink {
     animation: none;
   }

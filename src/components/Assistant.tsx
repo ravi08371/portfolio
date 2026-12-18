@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState, type FormEvent } from "react"
 import { ArrowUp, X } from "lucide-react";
 import { answer, SUGGESTIONS, type Answer } from "@/lib/assistant";
 import { OPEN_ASSISTANT } from "./AskButton";
-import { Byte } from "./ui";
+import { Chai } from "./ui";
 
 type Msg =
   | { id: number; role: "user"; text: string }
@@ -15,12 +15,12 @@ const GREETING: Msg = {
   id: 0,
   role: "bot",
   animate: false,
-  text: "Hey! I'm Byte, Ravi's portfolio assistant. Ask me about his projects, stack, AI work or availability.",
+  text: "Hey! I'm Chai, Ravi's portfolio assistant. Ask me about his projects, stack, AI work or availability.",
   sources: [],
   related: [],
 };
 
-const INTRO_KEY = "byte-intro-dismissed";
+const INTRO_KEY = "chai-intro-dismissed";
 
 export function Assistant() {
   const [open, setOpen] = useState(false);
@@ -145,32 +145,32 @@ export function Assistant() {
           setOpen(true);
           dismissIntro();
         }}
-        aria-label="Ask Byte, Ravi's AI assistant"
+        aria-label="Ask Chai, Ravi's AI assistant"
         className={`group fixed right-4 bottom-24 z-40 flex items-center gap-2 rounded-full border-2 border-ink bg-white p-1.5 shadow-[4px_4px_0_#111214] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#111214] sm:right-6 sm:bottom-6 sm:pr-5 ${
           open ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >
         <span className="grid size-12 place-items-center rounded-full bg-violet/10">
-          <Byte className="size-9 transition-transform group-hover:-rotate-6" />
+          <Chai className="size-9 transition-transform group-hover:-rotate-6" />
         </span>
-        <span className="hidden text-lg font-semibold sm:inline">Ask Byte</span>
+        <span className="hidden text-lg font-semibold sm:inline">Ask Chai</span>
       </button>
 
       {/* Panel */}
       <div
         role="dialog"
         aria-modal="false"
-        aria-label="Byte, Ravi's AI assistant"
+        aria-label="Chai, Ravi's AI assistant"
         className={`fixed inset-x-2 bottom-2 z-50 flex h-[min(620px,calc(100dvh-4rem))] origin-bottom-right flex-col overflow-hidden rounded-[1.5rem] border-[2.5px] border-ink bg-white shadow-[8px_8px_0_#111214] transition-all duration-300 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[410px] ${
           open ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0"
         }`}
       >
         <header className="flex items-center gap-3 border-b-[2.5px] border-ink bg-violet px-4 py-3 text-white">
           <span className="grid size-11 place-items-center rounded-full border-2 border-ink bg-white">
-            <Byte className="size-8" />
+            <Chai className="size-8" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="font-display text-lg leading-none font-extrabold uppercase">Byte</p>
+            <p className="font-display text-lg leading-none font-extrabold uppercase">Chai</p>
             <p className="mt-1 truncate text-xs text-white/80">Runs in your browser · no API key · no tracking</p>
           </div>
           <button
@@ -276,7 +276,7 @@ function BotMessage({
   return (
     <div className="flex max-w-[94%] gap-2">
       <span className="mt-1 grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-violet/10">
-        <Byte className="size-5" />
+        <Chai className="size-5" steam={false} />
       </span>
       <div className="min-w-0">
         <p className="rounded-2xl rounded-tl-sm border-2 border-ink bg-white px-4 py-2.5 text-[15px] leading-relaxed">

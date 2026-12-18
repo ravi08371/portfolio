@@ -27,7 +27,7 @@ the AI assistant all update together.
 | Project screenshots | `public/work/*.jpg`, linked with `image` on the project in `data.ts` |
 | Illustrated mockups (used when a project has no screenshot) | `src/components/ProjectMock.tsx` |
 | Project folder cards | `src/components/ProjectFolder.tsx` |
-| Stickers, script labels, the Byte mascot | `src/components/ui.tsx` |
+| Stickers, script labels, the Chai mascot | `src/components/ui.tsx` |
 | Section order | `src/app/page.tsx` |
 | Colours / fonts / animations | `src/app/globals.css`, `src/app/layout.tsx` |
 
@@ -36,14 +36,18 @@ screenshot in `public/work/` and set `image`, or add a mockup in `ProjectMock.ts
 
 ## Little extras
 
-- **Status bar**: a live Bengaluru clock and a fake "build passing" badge.
-- **Dock**: bottom navigation with resume download, socials and an **OFF / DEV** switch that outlines every
-  element like a CSS debugger.
+- **Chai**, the assistant's mascot (a cutting-chai glass): `Chai` in `src/components/ui.tsx`.
+- **Status bar**: live Bengaluru clock, uptime since the first production commit (Feb 2023) and a daily chai counter.
+- **Terminal** (`src/components/Terminal.tsx`): a working fake shell. Try `help`, `projects`, `open servoraa`,
+  `chai` or `sudo hire ravi`. Tab completes, ↑/↓ walk history.
+- **Laptop lid** (`src/components/LaptopLid.tsx`): draggable stickers. Edit the `STICKERS` array to change them.
+- **Easter eggs** (`src/components/EasterEggs.tsx`): a note in the DevTools console, a "come back" tab title, and
+  the Konami code (↑ ↑ ↓ ↓ ← → ← → B A).
 - **Skills as `package.json`**: `src/components/Toolbox.tsx`.
 
 ## The AI assistant (no API key)
 
-**Byte**, the chat assistant, runs entirely in the browser. `src/lib/assistant.ts` builds a small knowledge base
+**Chai**, the chat assistant, runs entirely in the browser. `src/lib/assistant.ts` builds a small knowledge base
 from `data.ts` and ranks passages against the question with BM25 scoring, synonym expansion and stemming.
 That's the retrieval half of RAG, without a paid LLM. There are no network calls and it costs nothing.
 

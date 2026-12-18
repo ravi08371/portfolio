@@ -77,21 +77,36 @@ export function StickerFace({
   );
 }
 
-/** Byte: the portfolio assistant's mascot. */
-export function Byte({ className = "", title }: { className?: string; title?: string }) {
+/** Chai: the portfolio assistant's mascot, a Bengaluru cutting-chai glass. */
+export function Chai({ className = "", title, steam = true }: { className?: string; title?: string; steam?: boolean }) {
   return (
     <svg viewBox="0 0 120 132" className={className} role={title ? "img" : undefined} aria-hidden={title ? undefined : true}>
       {title && <title>{title}</title>}
-      <rect x="28" y="104" width="20" height="22" rx="7" fill="#7C5CFA" stroke="#111214" strokeWidth="6" />
-      <rect x="72" y="104" width="20" height="22" rx="7" fill="#7C5CFA" stroke="#111214" strokeWidth="6" />
-      <line x1="60" y1="24" x2="60" y2="10" stroke="#111214" strokeWidth="6" strokeLinecap="round" />
-      <circle cx="60" cy="9" r="7" fill="#2BBDEE" stroke="#111214" strokeWidth="5" />
-      <rect x="8" y="24" width="104" height="88" rx="32" fill="#7C5CFA" stroke="#111214" strokeWidth="6" />
-      <rect x="38" y="48" width="13" height="26" rx="6.5" fill="#111214" />
-      <rect x="69" y="48" width="13" height="26" rx="6.5" fill="#111214" />
-      <circle cx="27" cy="82" r="6" fill="#EC1F55" opacity="0.55" />
-      <circle cx="93" cy="82" r="6" fill="#EC1F55" opacity="0.55" />
-      <rect x="52" y="86" width="16" height="6" rx="3" fill="#111214" className="animate-blink" />
+      {steam && (
+        <g fill="none" stroke="#111214" strokeWidth="4.5" strokeLinecap="round">
+          <path className="animate-steam" d="M42 30 C 34 22, 50 16, 42 6" />
+          <path className="animate-steam [animation-delay:0.6s]" d="M60 28 C 52 20, 68 14, 60 2" />
+          <path className="animate-steam [animation-delay:1.2s]" d="M78 30 C 70 22, 86 16, 78 6" />
+        </g>
+      )}
+      {/* glass */}
+      <path d="M12 38 H108 L96 120 Q95 127 88 127 H32 Q25 127 24 120 Z" fill="#EAF6FB" stroke="#111214" strokeWidth="6" strokeLinejoin="round" />
+      {/* tea + froth */}
+      <path d="M16.5 52 H103.5 L93.6 118 Q93 122 88 122 H32 Q27 122 26.4 118 Z" fill="#C97B32" />
+      <path d="M16.5 52 H103.5 L102.6 59 H17.4 Z" fill="#F3D3A1" />
+      {/* glass ridges */}
+      <g stroke="#fff" strokeOpacity="0.45" strokeWidth="3.5" strokeLinecap="round">
+        <line x1="31" y1="62" x2="34" y2="116" />
+        <line x1="89" y1="62" x2="86" y2="116" />
+      </g>
+      {/* face */}
+      <rect x="41" y="70" width="11" height="19" rx="5.5" fill="#111214" />
+      <rect x="68" y="70" width="11" height="19" rx="5.5" fill="#111214" />
+      <circle cx="44.5" cy="75" r="2.6" fill="#fff" />
+      <circle cx="71.5" cy="75" r="2.6" fill="#fff" />
+      <circle cx="34" cy="96" r="6" fill="#EC1F55" opacity="0.5" />
+      <circle cx="86" cy="96" r="6" fill="#EC1F55" opacity="0.5" />
+      <path d="M52 98 Q60 106 68 98" fill="none" stroke="#111214" strokeWidth="4.5" strokeLinecap="round" />
     </svg>
   );
 }

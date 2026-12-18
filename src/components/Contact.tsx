@@ -1,7 +1,7 @@
 import { profile } from "@/lib/data";
 import { CopyEmail } from "./CopyEmail";
 import { Reveal } from "./Reveal";
-import { Byte, StickerFace } from "./ui";
+import { Chai, StickerFace } from "./ui";
 
 function Chevrons() {
   return (
@@ -21,7 +21,7 @@ export function Contact() {
     <section id="contact" className="mx-auto max-w-[1280px] px-5 py-24 sm:px-10 md:py-32">
       <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
         <Reveal className="mx-auto w-52 sm:w-72 lg:w-full lg:max-w-sm">
-          <Byte className="w-full animate-bob drop-shadow-[0_20px_25px_rgb(0_0_0/0.15)]" title="Byte, Ravi's assistant mascot" />
+          <Chai className="w-full animate-bob drop-shadow-[0_20px_25px_rgb(0_0_0/0.15)]" title="Chai, Ravi's assistant mascot" />
         </Reveal>
         <Reveal delay={100}>
           <h2 className="font-display text-[clamp(3rem,9vw,6.8rem)] leading-[0.92] font-black uppercase">
@@ -58,7 +58,7 @@ export function Contact() {
           <p className="border-b border-zinc-100 px-4 py-2.5 font-mono text-[11px] tracking-wider text-zinc-500 uppercase">Review comment</p>
           <div className="flex gap-3 p-4">
             <span className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-violet/15">
-              <Byte className="size-6" />
+              <Chai className="size-6" steam={false} />
             </span>
             <div className="min-w-0">
               <p className="text-sm">

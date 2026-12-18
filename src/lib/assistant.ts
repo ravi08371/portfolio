@@ -306,9 +306,10 @@ export function search(query: string) {
 }
 
 const SMALL_TALK: [RegExp, string][] = [
-  [/^(hi+|hey+|hello+|yo|hola|namaste|sup)\b/i, "Hey! 👋 I'm Byte, Ravi's portfolio assistant. Ask me about his projects, stack, AI work or availability."],
+  [/^(hi+|hey+|hello+|yo|hola|namaste|sup)\b/i, "Hey! 👋 I'm Chai, Ravi's portfolio assistant. Ask me about his projects, stack, AI work or availability."],
   [/\b(thanks|thank you|thx|cheers)\b/i, "Anytime! Anything else you'd like to know about Ravi?"],
-  [/\b(who|what) are you\b|\bhow do you work\b|\bare you (real|ai|gpt|chatgpt)\b/i, "I'm Byte: a small retrieval engine that runs entirely in your browser, with no API calls and no LLM. I score your question against a knowledge base built from Ravi's resume and projects (BM25-style), then answer from the best match. It's the retrieval half of RAG, which is the same idea Ravi used for Servoraa's AI assistant."],
+  [/\b(why chai|your name|chai or coffee|coffee or chai|tea or coffee|coffee)\b/i, "Because Ravi's code runs on cutting chai, not coffee ☕ Bengaluru rules. Now, want to hear about his projects?"],
+  [/\b(who|what) are you\b|\bhow do you work\b|\bare you (real|ai|gpt|chatgpt)\b/i, "I'm Chai: a small retrieval engine that runs entirely in your browser, with no API calls and no LLM. I score your question against a knowledge base built from Ravi's resume and projects (BM25-style), then answer from the best match. It's the retrieval half of RAG, which is the same idea Ravi used for Servoraa's AI assistant."],
 ];
 
 export function answer(question: string): Answer {

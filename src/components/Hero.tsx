@@ -2,7 +2,7 @@ import Image from "next/image";
 import cutout from "../../public/ravi-cutout.png";
 import { profile } from "@/lib/data";
 import { AskButton } from "./AskButton";
-import { Byte, ScriptLabel, StickerFace } from "./ui";
+import { Chai, ScriptLabel, StickerFace } from "./ui";
 
 export function Hero() {
   return (
@@ -40,12 +40,12 @@ export function Hero() {
               tilt={1.5}
               icon={
                 <span className="grid size-9 place-items-center rounded-full border-2 border-ink bg-white">
-                  <Byte className="size-6" />
+                  <Chai className="size-6" steam={false} />
                 </span>
               }
               innerClassName="text-lg font-bold tracking-tight"
             >
-              Ask Byte about me
+              Ask Chai about me
             </StickerFace>
           </AskButton>
         </div>

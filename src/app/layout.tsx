@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Caveat, Geist, Geist_Mono, Tektur } from "next/font/google";
 import { Assistant } from "@/components/Assistant";
 import { Dock } from "@/components/Dock";
+import { EasterEggs } from "@/components/EasterEggs";
 import { StatusBar } from "@/components/StatusBar";
 import { profile } from "@/lib/data";
 import "./globals.css";
@@ -56,9 +57,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <main id="main">{children}</main>
         <footer className="px-5 pt-10 pb-36 text-center font-mono text-xs tracking-[0.2em] text-zinc-500 uppercase sm:pb-32">
           Still scrolling? <span className="whitespace-nowrap text-ink">git commit -m &quot;respect&quot;</span>
+          <span className="mt-3 block text-[10px] tracking-[0.25em] text-zinc-400 normal-case">built with Next.js &amp; too much chai · psst, try ↑↑↓↓←→←→BA</span>
         </footer>
         <Dock />
         <Assistant />
+        <EasterEggs />
       </body>
     </html>
   );

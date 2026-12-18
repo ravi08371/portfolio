@@ -1,36 +1,46 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Ravi Singh — Portfolio
 
-## Getting Started
+Personal portfolio for Ravi Singh, Full Stack Developer (Next.js · React · Node.js · AI/LLM).
 
-First, run the development server:
+Built with **Next.js 16 (App Router)**, **React 19**, **TypeScript** and **Tailwind CSS v4**. Every page is
+statically generated, so it's fast and free to host.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # production build
+npm start          # serve the production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Edit the content
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+All text lives in **`src/lib/data.ts`**: profile, stats, projects (and their case studies), experience,
+skills, services and principles. Change it there and the home page, the `/work/[slug]` case studies and
+the AI assistant all update together.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| What | Where |
+| --- | --- |
+| Photo | `public/ravi.jpg` |
+| Resume PDF | `public/Ravi-Singh-Resume.pdf` |
+| Project covers (illustrated UI mockups) | `src/components/ProjectCover.tsx` |
+| Section order | `src/app/page.tsx` |
+| Colours / animations | `src/app/globals.css` |
 
-## Learn More
+To add a project, append an entry to `projects` in `data.ts` and add a matching cover in `ProjectCover.tsx`.
 
-To learn more about Next.js, take a look at the following resources:
+## The AI assistant (no API key)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+The "Ask Ravi's AI" chat runs entirely in the browser. `src/lib/assistant.ts` builds a small knowledge base
+from `data.ts` and ranks passages against the question with BM25 scoring, synonym expansion and stemming.
+That's the retrieval half of RAG, without a paid LLM. There are no network calls and it costs nothing.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+To improve its answers, add keywords or new chunks in `buildChunks()` or synonyms in `SYNONYMS`.
 
-## Deploy on Vercel
+## Deploy (free) on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this repo to GitHub.
+2. Import it at [vercel.com/new](https://vercel.com/new) and keep the defaults.
+3. Optional: set `NEXT_PUBLIC_SITE_URL` to your final domain (e.g. `https://ravisingh.dev`) so link previews use
+   absolute URLs.

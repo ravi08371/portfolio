@@ -3,14 +3,14 @@ import { Reveal } from "./Reveal";
 
 export function Stats() {
   return (
-    <section aria-label="At a glance" className="mx-auto max-w-6xl px-5 py-16 sm:px-8 md:py-20">
-      <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-3xl border border-zinc-200 bg-zinc-200 lg:grid-cols-4">
+    <section aria-label="At a glance" className="mx-auto max-w-[1280px] px-5 py-16 sm:px-10">
+      <dl className="grid grid-cols-2 gap-y-14 lg:grid-cols-4">
         {stats.map((s, i) => (
-          <Reveal key={s.label} delay={i * 80} className="flex flex-col bg-white p-6 sm:p-8">
-            <dt className="order-2 mt-2 text-sm leading-snug text-zinc-500">{s.label}</dt>
-            <dd className="order-1 text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl">
+          <Reveal key={s.label} delay={i * 90} className="flex flex-col items-center text-center">
+            <dt className="order-2 mt-4 font-mono text-[11px] tracking-[0.28em] text-zinc-500 uppercase sm:text-sm">{s.label}</dt>
+            <dd className="order-1 text-[4.5rem] leading-none font-bold tracking-[-0.06em] sm:text-8xl">
               {s.value}
-              <span className="text-gradient ml-0.5 text-2xl sm:text-3xl">{s.unit}</span>
+              <span className="ml-1 align-baseline text-[0.42em] font-semibold tracking-normal text-zinc-400">{s.suffix}</span>
             </dd>
           </Reveal>
         ))}

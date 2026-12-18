@@ -16,23 +16,34 @@ npm start          # serve the production build
 
 ## Edit the content
 
-All text lives in **`src/lib/data.ts`**: profile, stats, projects (and their case studies), experience,
-skills, services and principles. Change it there and the home page, the `/work/[slug]` case studies and
+All text lives in **`src/lib/data.ts`**: profile, stats, timeline, services, projects (and their case
+studies, colours in `projectThemes`), experience and skills. Change it there and the home page, the `/work/[slug]` case studies and
 the AI assistant all update together.
 
 | What | Where |
 | --- | --- |
-| Photo | `public/ravi.jpg` |
+| Photos | `public/ravi.jpg` (polaroid), `public/ravi-cutout.png` (hero, background removed) |
 | Resume PDF | `public/Ravi-Singh-Resume.pdf` |
-| Project covers (illustrated UI mockups) | `src/components/ProjectCover.tsx` |
+| Project screenshots | `public/work/*.jpg`, linked with `image` on the project in `data.ts` |
+| Illustrated mockups (used when a project has no screenshot) | `src/components/ProjectMock.tsx` |
+| Project folder cards | `src/components/ProjectFolder.tsx` |
+| Stickers, script labels, the Byte mascot | `src/components/ui.tsx` |
 | Section order | `src/app/page.tsx` |
-| Colours / animations | `src/app/globals.css` |
+| Colours / fonts / animations | `src/app/globals.css`, `src/app/layout.tsx` |
 
-To add a project, append an entry to `projects` in `data.ts` and add a matching cover in `ProjectCover.tsx`.
+To add a project, append an entry to `projects` and `projectThemes` in `data.ts`. Then either drop a
+screenshot in `public/work/` and set `image`, or add a mockup in `ProjectMock.tsx`.
+
+## Little extras
+
+- **Status bar**: a live Bengaluru clock and a fake "build passing" badge.
+- **Dock**: bottom navigation with resume download, socials and an **OFF / DEV** switch that outlines every
+  element like a CSS debugger.
+- **Skills as `package.json`**: `src/components/Toolbox.tsx`.
 
 ## The AI assistant (no API key)
 
-The "Ask Ravi's AI" chat runs entirely in the browser. `src/lib/assistant.ts` builds a small knowledge base
+**Byte**, the chat assistant, runs entirely in the browser. `src/lib/assistant.ts` builds a small knowledge base
 from `data.ts` and ranks passages against the question with BM25 scoring, synonym expansion and stemming.
 That's the retrieval half of RAG, without a paid LLM. There are no network calls and it costs nothing.
 

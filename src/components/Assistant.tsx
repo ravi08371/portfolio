@@ -2,9 +2,10 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import { ArrowUp, Sparkles, X } from "lucide-react";
+import { ArrowUp, X } from "lucide-react";
 import { answer, SUGGESTIONS, type Answer } from "@/lib/assistant";
 import { OPEN_ASSISTANT } from "./AskButton";
+import { Byte } from "./ui";
 
 type Msg =
   | { id: number; role: "user"; text: string }
@@ -14,13 +15,16 @@ const GREETING: Msg = {
   id: 0,
   role: "bot",
   animate: false,
-  text: "Hi! I'm Ravi's portfolio assistant. Ask me about his projects, tech stack, AI work or availability.",
+  text: "Hey! I'm Byte, Ravi's portfolio assistant. Ask me about his projects, stack, AI work or availability.",
   sources: [],
   related: [],
 };
 
+const INTRO_KEY = "byte-intro-dismissed";
+
 export function Assistant() {
   const [open, setOpen] = useState(false);
+  const [intro, setIntro] = useState(false);
   const [messages, setMessages] = useState<Msg[]>([GREETING]);
   const [input, setInput] = useState("");
   const [thinking, setThinking] = useState(false);
@@ -40,7 +44,6 @@ export function Assistant() {
       setMessages((m) => [...m, { id: idRef.current++, role: "user", text: question }]);
       setInput("");
       setThinking(true);
-      // A short pause reads as "retrieving" rather than an instant canned reply.
       window.setTimeout(() => {
         const a = answer(question);
         setMessages((m) => [...m, { id: idRef.current++, role: "bot", animate: true, ...a }]);
@@ -50,10 +53,39 @@ export function Assistant() {
     [thinking],
   );
 
-  // Open (and optionally ask) from anywhere on the page.
+  const dismissIntro = () => {
+    setIntro(false);
+    try {
+      sessionStorage.setItem(INTRO_KEY, "1");
+    } catch {}
+  };
+
+  // "New here?" nudge, once per visit.
+  useEffect(() => {
+    let seen = false;
+    try {
+      seen = sessionStorage.getItem(INTRO_KEY) === "1";
+    } catch {}
+    if (seen) return;
+    // Desktop: after a short pause. Phones: once past the hero, so it never covers the hero buttons.
+    if (window.matchMedia("(min-width: 640px)").matches) {
+      const t = window.setTimeout(() => setIntro(true), 2600);
+      return () => window.clearTimeout(t);
+    }
+    const onScroll = () => {
+      if (window.scrollY > window.innerHeight * 1.1) {
+        setIntro(true);
+        window.removeEventListener("scroll", onScroll);
+      }
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   useEffect(() => {
     const onOpen = (e: Event) => {
       setOpen(true);
+      setIntro(false);
       const q = (e as CustomEvent<{ question?: string }>).detail?.question;
       if (q) window.setTimeout(() => ask(q), 250);
     };
@@ -79,46 +111,72 @@ export function Assistant() {
     ask(input);
   };
 
-  const onlyGreeting = messages.length === 1;
-
   return (
     <>
+      {/* Intro nudge */}
+      <div
+        className={`fixed right-4 bottom-[10.5rem] z-40 w-[min(300px,calc(100vw-2rem))] rounded-2xl border border-zinc-200 bg-white p-5 shadow-[0_24px_60px_-15px_rgb(0_0_0/0.35)] transition-all duration-300 sm:right-6 sm:bottom-28 ${
+          intro && !open ? "visible translate-y-0 opacity-100" : "invisible translate-y-3 opacity-0"
+        }`}
+        role="status"
+      >
+        <p className="text-[17px] leading-snug">New here? Want the 20-second version of Ravi?</p>
+        <div className="mt-4 flex items-center gap-4">
+          <button
+            type="button"
+            onClick={() => {
+              dismissIntro();
+              window.dispatchEvent(new CustomEvent(OPEN_ASSISTANT, { detail: { question: "Give me a quick summary of Ravi" } }));
+            }}
+            className="rounded-full bg-violet px-5 py-2.5 font-semibold text-white transition hover:bg-ink"
+          >
+            Yes please
+          </button>
+          <button type="button" onClick={dismissIntro} className="text-zinc-500 hover:text-ink">
+            Not now
+          </button>
+        </div>
+      </div>
+
       {/* Launcher */}
       <button
         type="button"
-        onClick={() => setOpen(true)}
-        aria-label="Ask Ravi's AI assistant"
-        className={`group fixed right-4 bottom-4 z-40 inline-flex items-center gap-2 rounded-full bg-zinc-900 py-3 pr-5 pl-4 text-sm font-medium text-white shadow-2xl shadow-violet-500/30 transition-all duration-300 hover:-translate-y-0.5 sm:right-6 sm:bottom-6 ${
-          open ? "pointer-events-none translate-y-4 opacity-0" : "opacity-100"
+        onClick={() => {
+          setOpen(true);
+          dismissIntro();
+        }}
+        aria-label="Ask Byte, Ravi's AI assistant"
+        className={`group fixed right-4 bottom-24 z-40 flex items-center gap-2 rounded-full border-2 border-ink bg-white p-1.5 shadow-[4px_4px_0_#111214] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[6px_6px_0_#111214] sm:right-6 sm:bottom-6 sm:pr-5 ${
+          open ? "pointer-events-none opacity-0" : "opacity-100"
         }`}
       >
-        <span className="relative grid size-6 place-items-center rounded-full bg-brand">
-          <Sparkles className="size-3.5" />
+        <span className="grid size-12 place-items-center rounded-full bg-violet/10">
+          <Byte className="size-9 transition-transform group-hover:-rotate-6" />
         </span>
-        Ask Ravi&apos;s AI
+        <span className="hidden text-lg font-semibold sm:inline">Ask Byte</span>
       </button>
 
       {/* Panel */}
       <div
         role="dialog"
         aria-modal="false"
-        aria-label="Ravi's AI assistant"
-        className={`fixed inset-x-2 bottom-2 z-50 flex h-[min(620px,calc(100dvh-5rem))] origin-bottom-right flex-col overflow-hidden rounded-[1.75rem] border border-zinc-200 bg-white shadow-[0_40px_100px_-20px_rgb(0_0_0/0.35)] transition-all duration-300 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[400px] ${
+        aria-label="Byte, Ravi's AI assistant"
+        className={`fixed inset-x-2 bottom-2 z-50 flex h-[min(620px,calc(100dvh-4rem))] origin-bottom-right flex-col overflow-hidden rounded-[1.5rem] border-[2.5px] border-ink bg-white shadow-[8px_8px_0_#111214] transition-all duration-300 sm:inset-x-auto sm:right-6 sm:bottom-6 sm:w-[410px] ${
           open ? "visible scale-100 opacity-100" : "invisible scale-95 opacity-0"
         }`}
       >
-        <header className="flex items-center gap-3 border-b border-zinc-100 px-5 py-4">
-          <span className="grid size-9 place-items-center rounded-full bg-brand text-white">
-            <Sparkles className="size-4" />
+        <header className="flex items-center gap-3 border-b-[2.5px] border-ink bg-violet px-4 py-3 text-white">
+          <span className="grid size-11 place-items-center rounded-full border-2 border-ink bg-white">
+            <Byte className="size-8" />
           </span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-semibold text-zinc-900">Ask about Ravi</p>
-            <p className="truncate text-xs text-zinc-500">Runs in your browser · no API key · no tracking</p>
+            <p className="font-display text-lg leading-none font-extrabold uppercase">Byte</p>
+            <p className="mt-1 truncate text-xs text-white/80">Runs in your browser · no API key · no tracking</p>
           </div>
           <button
             type="button"
             onClick={() => setOpen(false)}
-            className="grid size-9 place-items-center rounded-full text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900"
+            className="grid size-9 place-items-center rounded-full border-2 border-ink bg-white text-ink hover:bg-yellow"
             aria-label="Close assistant"
           >
             <X className="size-4" />
@@ -129,7 +187,7 @@ export function Assistant() {
           {messages.map((m) =>
             m.role === "user" ? (
               <div key={m.id} className="flex justify-end">
-                <p className="max-w-[85%] rounded-2xl rounded-br-md bg-zinc-900 px-4 py-2.5 text-sm text-white">{m.text}</p>
+                <p className="max-w-[85%] rounded-2xl rounded-br-sm border-2 border-ink bg-yellow px-4 py-2.5 text-[15px]">{m.text}</p>
               </div>
             ) : (
               <BotMessage key={m.id} msg={m} onTick={scrollDown} onAsk={ask} onNavigate={() => setOpen(false)} />
@@ -139,20 +197,20 @@ export function Assistant() {
           {thinking && (
             <div className="flex items-center gap-1.5 px-2 text-zinc-400" aria-label="Thinking">
               {[0, 150, 300].map((d) => (
-                <span key={d} className="size-1.5 animate-bounce rounded-full bg-zinc-400" style={{ animationDelay: `${d}ms` }} />
+                <span key={d} className="size-2 animate-bounce rounded-full bg-violet" style={{ animationDelay: `${d}ms` }} />
               ))}
               <span className="ml-2 font-mono text-[11px]">retrieving…</span>
             </div>
           )}
 
-          {onlyGreeting && (
+          {messages.length === 1 && (
             <div className="flex flex-wrap gap-2 pt-1">
               {SUGGESTIONS.map((s) => (
                 <button
                   key={s}
                   type="button"
                   onClick={() => ask(s)}
-                  className="rounded-full border border-zinc-200 px-3 py-1.5 text-left text-[13px] text-zinc-700 transition hover:border-violet-300 hover:bg-violet-50/50"
+                  className="rounded-full border-2 border-ink bg-white px-3 py-1.5 text-left text-[13px] font-medium transition hover:bg-cyan"
                 >
                   {s}
                 </button>
@@ -161,8 +219,8 @@ export function Assistant() {
           )}
         </div>
 
-        <form onSubmit={onSubmit} className="border-t border-zinc-100 p-3">
-          <div className="flex items-center gap-2 rounded-full border border-zinc-200 bg-[#fbfbfc] py-1.5 pr-1.5 pl-4 focus-within:border-violet-300 focus-within:ring-4 focus-within:ring-violet-500/10">
+        <form onSubmit={onSubmit} className="border-t-[2.5px] border-ink p-3">
+          <div className="flex items-center gap-2 rounded-full border-2 border-ink bg-white py-1.5 pr-1.5 pl-4 focus-within:ring-4 focus-within:ring-violet/25">
             <input
               ref={inputRef}
               value={input}
@@ -170,19 +228,19 @@ export function Assistant() {
               placeholder="Ask anything about Ravi…"
               aria-label="Your question"
               maxLength={200}
-              className="min-w-0 flex-1 bg-transparent text-[15px] text-zinc-900 outline-none placeholder:text-zinc-400"
+              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-zinc-400"
             />
             <button
               type="submit"
               disabled={!input.trim() || thinking}
               aria-label="Send"
-              className="grid size-9 shrink-0 place-items-center rounded-full bg-zinc-900 text-white transition enabled:hover:bg-brand disabled:opacity-30"
+              className="grid size-9 shrink-0 place-items-center rounded-full bg-ink text-white transition enabled:hover:bg-violet disabled:opacity-30"
             >
               <ArrowUp className="size-4" />
             </button>
           </div>
-          <p className="mt-2 text-center text-[11px] text-zinc-400">
-            BM25 retrieval over Ravi&apos;s resume, the same idea as RAG without a paid LLM.
+          <p className="mt-2 text-center font-mono text-[10px] text-zinc-400">
+            BM25 retrieval over Ravi&apos;s resume. RAG minus the paid LLM.
           </p>
         </form>
       </div>
@@ -216,41 +274,46 @@ function BotMessage({
   useEffect(onTick, [shown, onTick]);
 
   return (
-    <div className="max-w-[92%]">
-      <p className="rounded-2xl rounded-bl-md bg-zinc-100/80 px-4 py-2.5 text-sm leading-relaxed text-zinc-800">
-        {words.slice(0, shown).join(" ")}
-        {!done && <span className="ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 animate-pulse bg-violet-500" />}
-      </p>
-      {done && (msg.sources.length > 0 || msg.related.length > 0) && (
-        <div className="mt-2 flex flex-wrap items-center gap-1.5 pl-1">
-          {msg.sources.map((s) =>
-            s.href ? (
-              <Link
-                key={s.label}
-                href={s.href}
-                onClick={onNavigate}
-                className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2.5 py-1 font-mono text-[11px] text-violet-700 hover:bg-violet-100"
+    <div className="flex max-w-[94%] gap-2">
+      <span className="mt-1 grid size-7 shrink-0 place-items-center rounded-full border-2 border-ink bg-violet/10">
+        <Byte className="size-5" />
+      </span>
+      <div className="min-w-0">
+        <p className="rounded-2xl rounded-tl-sm border-2 border-ink bg-white px-4 py-2.5 text-[15px] leading-relaxed">
+          {words.slice(0, shown).join(" ")}
+          {!done && <span className="ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 animate-pulse bg-violet" />}
+        </p>
+        {done && (msg.sources.length > 0 || msg.related.length > 0) && (
+          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+            {msg.sources.map((s) =>
+              s.href ? (
+                <Link
+                  key={s.label}
+                  href={s.href}
+                  onClick={onNavigate}
+                  className="rounded-full bg-ink px-2.5 py-1 font-mono text-[11px] text-white hover:bg-violet"
+                >
+                  ↳ {s.label}
+                </Link>
+              ) : (
+                <span key={s.label} className="rounded-full bg-zinc-100 px-2.5 py-1 font-mono text-[11px] text-zinc-600">
+                  ↳ {s.label}
+                </span>
+              ),
+            )}
+            {msg.related.map((r) => (
+              <button
+                key={r}
+                type="button"
+                onClick={() => onAsk(r)}
+                className="rounded-full border-2 border-ink px-2.5 py-0.5 text-[11px] font-medium hover:bg-cyan"
               >
-                ↳ {s.label}
-              </Link>
-            ) : (
-              <span key={s.label} className="rounded-full border border-zinc-200 px-2.5 py-1 font-mono text-[11px] text-zinc-500">
-                ↳ {s.label}
-              </span>
-            ),
-          )}
-          {msg.related.map((r) => (
-            <button
-              key={r}
-              type="button"
-              onClick={() => onAsk(r)}
-              className="rounded-full border border-zinc-200 px-2.5 py-1 text-[11px] text-zinc-600 hover:border-zinc-300 hover:text-zinc-900"
-            >
-              {r}
-            </button>
-          ))}
-        </div>
-      )}
+                {r}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
     </div>
   );
 }

@@ -16,29 +16,27 @@ export const profile = {
 };
 
 export const stats = [
-  { value: "3.9", unit: "yrs", label: "Shipping production apps" },
-  { value: "5", unit: "", label: "Flagship products built end to end" },
-  { value: "40", unit: "%", label: "Faster initial page loads via SSR" },
-  { value: "~1", unit: "yr", label: "Building AI / LLM features" },
+  { value: "3.9", suffix: "yrs", label: "Shipping code" },
+  { value: "5", suffix: "+", label: "Products in production" },
+  { value: "40", suffix: "%", label: "Faster page loads" },
+  { value: "∞", suffix: "", label: "console.log()s" },
 ];
 
-export const marquee = [
-  "Next.js",
-  "React",
-  "TypeScript",
-  "Node.js",
-  "Express",
-  "PostgreSQL",
-  "MongoDB",
-  "Redis",
-  "LangChain",
-  "OpenAI",
-  "RAG",
-  "Tailwind CSS",
-  "AWS",
-  "Docker",
-  "Socket.IO",
-  "Prisma",
+/** Colour block + text colour for each project's folder card. */
+export const projectThemes: Record<string, { bg: string; panel: string; fg: "ink" | "white"; tagText: string }> = {
+  servoraa: { bg: "#F05A28", panel: "#D9481A", fg: "white", tagText: "#F05A28" },
+  plenora: { bg: "#22A06B", panel: "#1C8A5B", fg: "ink", tagText: "#3DDC97" },
+  flyden: { bg: "#2BBDEE", panel: "#1FA8D6", fg: "ink", tagText: "#2BBDEE" },
+  clippet: { bg: "#7C5CFA", panel: "#6A48F0", fg: "white", tagText: "#A996FF" },
+  "4r-recycle": { bg: "#F2B230", panel: "#DE9F1E", fg: "ink", tagText: "#F2B230" },
+};
+
+export const timeline = [
+  { when: "Studying", title: "BCA, Computer Applications", where: "Amity University · 8.6 CGPA" },
+  { when: "Feb 2023", title: "Full Stack Developer", where: "Geeksynergy Technologies" },
+  { when: "2023 — 24", title: "Travel & marketplaces", where: "Flyden Holidays · Clippet.ai" },
+  { when: "2026", title: "SaaS, AI & RAG", where: "Servoraa · Plenora AI · 4R Recycle" },
+  { when: "20??", title: "You could be next! :D", where: "", next: true },
 ];
 
 export type Project = {
@@ -56,6 +54,8 @@ export type Project = {
   stack: string[];
   url?: string;
   urlLabel?: string;
+  /** Real screenshot in /public; projects without one get an illustrated mockup. */
+  image?: string;
   cover: "servoraa" | "plenora" | "flyden" | "clippet" | "fourr";
   accent: { from: string; to: string };
 };
@@ -113,6 +113,7 @@ export const projects: Project[] = [
     ],
     url: "https://servoraa.in",
     urlLabel: "servoraa.in",
+    image: "/work/servoraa.jpg",
     cover: "servoraa",
     accent: { from: "#7c3aed", to: "#06b6d4" },
   },
@@ -314,46 +315,48 @@ export const experience = {
   ],
 };
 
-export const commits = [
-  { hash: "a7f3c91", date: "Now", type: "head", msg: "open to new roles: immediate joiner" },
-  { hash: "e41b0d2", date: "2026", type: "feat", scope: "servoraa", msg: "AI admin assistant with RAG over tenant data" },
-  { hash: "9c2d7a4", date: "2026", type: "feat", scope: "4r-recycle", msg: "lead-to-pickup CRM with generated PDF quotations" },
-  { hash: "5b8e113", date: "2026", type: "feat", scope: "plenora", msg: "geo-matching, realtime chat and admin console" },
-  { hash: "c03f6e8", date: "2023–24", type: "feat", scope: "clippet", msg: "Single-SPA microfrontend marketplace" },
-  { hash: "71aa4f0", date: "2023", type: "feat", scope: "flyden", msg: "travel booking with live pricing + Razorpay" },
-  { hash: "0d19b5c", date: "Feb 2023", type: "init", msg: "joined Geeksynergy Technologies" },
-];
-
 export const services = [
   {
     title: "Full-stack web apps",
-    body: "Next.js App Router, SSR/SSG and React on the front; Node.js and Express APIs behind them.",
+    body: "Next.js and React up front, Node.js and Express behind, and a database that makes sense. The whole thing, not just a layer.",
     icon: "layers",
+    bg: "#2BBDEE",
+    fg: "ink",
   },
   {
-    title: "SaaS & multi-tenant platforms",
-    body: "Tenant isolation, roles and permissions, audit logs, and ledgers you can trust.",
+    title: "SaaS & multi-tenant",
+    body: "Tenant isolation, roles and permissions, audit logs and ledgers. The unglamorous parts that let a SaaS sleep at night.",
     icon: "building",
+    bg: "#7C5CFA",
+    fg: "white",
   },
   {
-    title: "AI that uses your data",
-    body: "RAG pipelines with LangChain, embeddings and vector databases, so answers come from your data, not guesses.",
+    title: "AI with your data",
+    body: "RAG pipelines with LangChain, embeddings and vector DBs, so the bot answers from your numbers instead of making them up.",
     icon: "sparkles",
+    bg: "#F2B230",
+    fg: "ink",
   },
   {
     title: "APIs & integrations",
-    body: "REST APIs, payment gateways (Razorpay, Easebuzz), third-party APIs and realtime with Socket.IO.",
+    body: "REST APIs, Razorpay and Easebuzz payments, third-party travel APIs and realtime chat with Socket.IO.",
     icon: "plug",
+    bg: "#22A06B",
+    fg: "ink",
   },
   {
     title: "Performance & SEO",
-    body: "Code-splitting, lazy loading, memoization and server rendering that move real Core Web Vitals.",
+    body: "SSR, code-splitting, lazy loading and memoization, aimed at the pages where the seconds cost money.",
     icon: "gauge",
+    bg: "#111214",
+    fg: "white",
   },
   {
-    title: "Cloud & delivery",
-    body: "AWS (EC2, S3, Amplify), Vercel, Docker and CI/CD pipelines that make releases boring.",
+    title: "Cloud & shipping",
+    body: "AWS (EC2, S3, RDS, Amplify), Vercel, Docker and CI/CD that make release day boring, in a good way.",
     icon: "cloud",
+    bg: "#EC1F55",
+    fg: "white",
   },
 ] as const;
 

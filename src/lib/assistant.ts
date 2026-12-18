@@ -161,7 +161,7 @@ function buildChunks(): Chunk[] {
       id: "resume",
       label: "Resume",
       keywords: "resume cv download pdf",
-      answer: "You can download Ravi's resume as a PDF from the Resume button at the top of the page.",
+      answer: "You can download Ravi's resume as a PDF from the download button in the dock at the bottom of the page.",
       href: profile.resume,
     },
     {
@@ -190,7 +190,7 @@ function buildChunks(): Chunk[] {
       label: "How he works",
       keywords: "principle approach philosophy process practice quality code style",
       answer: principles.map((p) => `${p.title}: ${p.body}`).join(" "),
-      href: "/#principles",
+      href: "/#about",
     },
     {
       id: "projects",
@@ -306,9 +306,9 @@ export function search(query: string) {
 }
 
 const SMALL_TALK: [RegExp, string][] = [
-  [/^(hi+|hey+|hello+|yo|hola|namaste|sup)\b/i, "Hey! 👋 I'm Ravi's portfolio assistant. Ask me about his projects, stack, AI work or availability."],
+  [/^(hi+|hey+|hello+|yo|hola|namaste|sup)\b/i, "Hey! 👋 I'm Byte, Ravi's portfolio assistant. Ask me about his projects, stack, AI work or availability."],
   [/\b(thanks|thank you|thx|cheers)\b/i, "Anytime! Anything else you'd like to know about Ravi?"],
-  [/\b(who|what) are you\b|\bhow do you work\b|\bare you (real|ai|gpt|chatgpt)\b/i, "I'm a small retrieval engine that runs entirely in your browser, with no API calls and no LLM. I score your question against a knowledge base built from Ravi's resume and projects (BM25-style), then answer from the best match. It's the retrieval half of RAG, which is the same idea Ravi used for Servoraa's AI assistant."],
+  [/\b(who|what) are you\b|\bhow do you work\b|\bare you (real|ai|gpt|chatgpt)\b/i, "I'm Byte: a small retrieval engine that runs entirely in your browser, with no API calls and no LLM. I score your question against a knowledge base built from Ravi's resume and projects (BM25-style), then answer from the best match. It's the retrieval half of RAG, which is the same idea Ravi used for Servoraa's AI assistant."],
 ];
 
 export function answer(question: string): Answer {

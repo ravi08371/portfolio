@@ -1,62 +1,92 @@
-import { ArrowUpRight, Mail } from "lucide-react";
 import { profile } from "@/lib/data";
 import { CopyEmail } from "./CopyEmail";
 import { Reveal } from "./Reveal";
-import { GitHubIcon, LinkedInIcon } from "./icons";
+import { Byte, StickerFace } from "./ui";
+
+function Chevrons() {
+  return (
+    <span className="grid size-11 place-items-center bg-pink sm:size-14" aria-hidden>
+      <span className="grid size-8 rotate-45 place-items-center bg-ink sm:size-10">
+        <svg viewBox="0 0 24 24" className="size-5 -rotate-45 text-yellow sm:size-6" fill="none" stroke="currentColor" strokeWidth="3">
+          <path d="M6 6l6 6-6 6M12 6l6 6-6 6" strokeLinecap="square" />
+        </svg>
+      </span>
+    </span>
+  );
+}
 
 export function Contact() {
+  const mailto = `mailto:${profile.email}?subject=${encodeURIComponent("Let's work together")}`;
   return (
-    <section id="contact" className="mx-auto max-w-6xl px-5 py-20 sm:px-8 md:py-28">
-      <Reveal className="relative isolate overflow-hidden rounded-[2.5rem] bg-zinc-950 px-6 py-16 text-center sm:px-12 md:py-24">
-        <div aria-hidden className="absolute -top-32 left-1/2 -z-10 size-[36rem] -translate-x-1/2 rounded-full bg-violet-600/30 blur-3xl" />
-        <div aria-hidden className="absolute -right-24 -bottom-40 -z-10 size-[28rem] rounded-full bg-cyan-500/20 blur-3xl" />
-        <div aria-hidden className="bg-grid absolute inset-0 -z-10 opacity-[0.15] invert" />
+    <section id="contact" className="mx-auto max-w-[1280px] px-5 py-24 sm:px-10 md:py-32">
+      <div className="grid items-center gap-12 lg:grid-cols-[0.8fr_1.2fr]">
+        <Reveal className="mx-auto w-52 sm:w-72 lg:w-full lg:max-w-sm">
+          <Byte className="w-full animate-bob drop-shadow-[0_20px_25px_rgb(0_0_0/0.15)]" title="Byte, Ravi's assistant mascot" />
+        </Reveal>
+        <Reveal delay={100}>
+          <h2 className="font-display text-[clamp(3rem,9vw,6.8rem)] leading-[0.92] font-black uppercase">
+            Got something to build?
+          </h2>
+          <p className="mt-7 text-3xl font-semibold tracking-tight">Good. Let&apos;s ship it.</p>
+          <p className="mt-4 max-w-lg text-lg leading-relaxed text-zinc-500 sm:text-xl">
+            I&apos;m open to full-time roles, freelance projects and good conversations about products that need to actually
+            work. I can join immediately.
+          </p>
+        </Reveal>
+      </div>
 
-        <p className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-1.5 text-[13px] text-zinc-300">
-          <span className="size-2 rounded-full bg-green-500 animate-pulse-dot" aria-hidden />
-          {profile.availability}
-        </p>
-
-        <h2 className="mx-auto mt-7 max-w-3xl text-4xl leading-[1.05] font-semibold tracking-tight text-white sm:text-6xl">
-          Got a product to build?{" "}
-          <span className="font-serif font-normal italic text-gradient">Let&apos;s make it real.</span>
-        </h2>
-        <p className="mx-auto mt-5 max-w-xl text-lg text-zinc-400">
-          Open to full-time roles, freelance projects and good conversations about products. The fastest way to reach me
-          is email.
-        </p>
-
-        <a
-          href={`mailto:${profile.email}?subject=${encodeURIComponent("Let's work together")}`}
-          className="mt-10 inline-block text-2xl font-semibold tracking-tight break-all text-white underline decoration-white/20 underline-offset-8 transition hover:decoration-violet-400 sm:text-4xl"
+      {/* Hazard-tape panel with the big contact button */}
+      <Reveal className="relative mt-24 sm:mt-28">
+        <div
+          className="relative grid min-h-[360px] place-items-center overflow-hidden rounded-[28px] px-4 sm:min-h-[460px]"
+          style={{
+            background: "repeating-linear-gradient(-50deg, #f2b230 0 110px, #2a211c 110px 220px)",
+          }}
         >
-          {profile.email}
-        </a>
-
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-          <a
-            href={`mailto:${profile.email}?subject=${encodeURIComponent("Let's work together")}`}
-            className="inline-flex h-12 items-center gap-2 rounded-full bg-white px-6 text-[15px] font-medium text-zinc-900 transition hover:bg-zinc-200"
-          >
-            <Mail className="size-4" /> Send an email
+          <a href={mailto} className="group relative z-10 mt-24 sm:mt-0" aria-label={`Contact Ravi: email ${profile.email}`}>
+            <span className="absolute inset-0 translate-x-2 translate-y-2 bg-ink transition-transform group-hover:translate-x-3 group-hover:translate-y-3" aria-hidden />
+            <span className="relative flex items-center gap-3 border-[3px] border-ink bg-cyan p-2.5 transition-transform group-hover:-translate-y-0.5 sm:gap-6 sm:p-3.5">
+              <Chevrons />
+              <span className="font-display text-4xl font-black tracking-wide uppercase sm:text-7xl">Contact</span>
+              <Chevrons />
+            </span>
           </a>
-          <CopyEmail email={profile.email} />
         </div>
 
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-sm text-zinc-400">
-          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">
-            <LinkedInIcon className="size-4" /> LinkedIn <ArrowUpRight className="size-3.5" />
-          </a>
-          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-white">
-            <GitHubIcon className="size-4" /> GitHub <ArrowUpRight className="size-3.5" />
-          </a>
-          <a href={profile.resume} target="_blank" rel="noopener" className="inline-flex items-center gap-2 hover:text-white">
-            Resume (PDF) <ArrowUpRight className="size-3.5" />
-          </a>
+        {/* GitHub-style review comment */}
+        <div className="absolute -top-10 left-3 w-[min(330px,calc(100%-1.5rem))] rotate-[-1.5deg] rounded-xl border border-zinc-200 bg-white text-left shadow-[0_24px_50px_-15px_rgb(0_0_0/0.4)] sm:left-8">
+          <p className="border-b border-zinc-100 px-4 py-2.5 font-mono text-[11px] tracking-wider text-zinc-500 uppercase">Review comment</p>
+          <div className="flex gap-3 p-4">
+            <span className="grid size-9 shrink-0 place-items-center rounded-full border-2 border-ink bg-violet/15">
+              <Byte className="size-6" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-sm">
+                <span className="font-semibold">ravi08371</span> <span className="text-zinc-500">commented just now</span>
+              </p>
+              <p className="mt-1.5 leading-snug">LGTM. Send me the brief and I&apos;ll take it from here. 🚀</p>
+              <div className="mt-3 flex flex-wrap gap-2 text-xs">
+                <span className="rounded-full border border-cyan/50 bg-cyan/10 px-2.5 py-1">🚀 1</span>
+                <span className="rounded-full border border-green/40 bg-green/10 px-2.5 py-1 font-medium text-green">✓ Approved</span>
+              </div>
+            </div>
+          </div>
         </div>
       </Reveal>
 
-      <p className="mt-10 text-center text-sm text-zinc-400">Still scrolling? I respect the commitment. 🙌</p>
+      <div className="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-5">
+        <CopyEmail email={profile.email} />
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="group">
+          <StickerFace variant="cyan" tilt={1} innerClassName="font-mono text-sm font-semibold tracking-[0.2em] uppercase">
+            LinkedIn ↗
+          </StickerFace>
+        </a>
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="group">
+          <StickerFace variant="yellow" tilt={-1} innerClassName="font-mono text-sm font-semibold tracking-[0.2em] uppercase">
+            GitHub ↗
+          </StickerFace>
+        </a>
+      </div>
     </section>
   );
 }

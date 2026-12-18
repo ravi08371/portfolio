@@ -2,37 +2,26 @@ import type { ReactNode } from "react";
 import type { Project } from "@/lib/data";
 
 /**
- * Illustrated "product shot" for each project, built from plain elements so
- * it stays crisp at any size and needs no screenshots. Figures shown are
- * illustrative UI, not real data.
+ * Illustrated browser-window "product shot" for projects without a real
+ * screenshot. Built from plain elements so it stays crisp at any size.
+ * Figures shown are illustrative UI, not real data.
  */
-export function ProjectCover({ project, large = false }: { project: Project; large?: boolean }) {
+export function ProjectMock({ project }: { project: Project }) {
   const { from, to } = project.accent;
   return (
     <div
       aria-hidden
-      className={`relative isolate flex overflow-hidden rounded-[1.75rem] ${large ? "aspect-[16/9]" : "aspect-[16/11]"}`}
-      style={{ background: `linear-gradient(135deg, ${from}1f, ${to}26)` }}
+      className="w-full overflow-hidden rounded-xl border-2 border-ink bg-white shadow-[0_30px_60px_-20px_rgb(0_0_0/0.45)] transition-transform duration-500 group-hover:-translate-y-1.5 group-hover:-rotate-1"
     >
-      <div
-        className="absolute -right-16 -bottom-16 -z-10 size-72 rounded-full blur-3xl"
-        style={{ background: `${to}40` }}
-      />
-      <div
-        className="absolute -top-20 -left-10 -z-10 size-64 rounded-full blur-3xl"
-        style={{ background: `${from}30` }}
-      />
-      <div className="m-auto w-[86%] translate-y-[6%] overflow-hidden rounded-xl border border-white/70 bg-white shadow-[0_30px_60px_-20px_rgb(0_0_0/0.25)] transition-transform duration-700 group-hover:translate-y-[3%] group-hover:scale-[1.02]">
-        <div className="flex items-center gap-1.5 border-b border-zinc-100 bg-zinc-50/80 px-3 py-2">
-          <span className="size-2 rounded-full bg-zinc-300" />
-          <span className="size-2 rounded-full bg-zinc-300" />
-          <span className="size-2 rounded-full bg-zinc-300" />
-          <span className="ml-3 truncate rounded-md bg-white px-2 py-0.5 font-mono text-[9px] text-zinc-400 sm:text-[10px]">
-            {URLS[project.cover]}
-          </span>
-        </div>
-        <div className="p-3 text-[9px] sm:p-4 sm:text-[11px]">{BODIES[project.cover]({ from, to })}</div>
+      <div className="flex items-center gap-1.5 border-b-2 border-ink bg-zinc-50 px-3 py-2">
+        <span className="size-2.5 rounded-full border border-ink bg-[#ff5f57]" />
+        <span className="size-2.5 rounded-full border border-ink bg-[#febc2e]" />
+        <span className="size-2.5 rounded-full border border-ink bg-[#28c840]" />
+        <span className="ml-3 truncate rounded-md border border-zinc-200 bg-white px-2 py-0.5 font-mono text-[9px] text-zinc-500 sm:text-[10px]">
+          {URLS[project.cover]}
+        </span>
       </div>
+      <div className="p-3 text-[9px] sm:p-4 sm:text-[11px]">{BODIES[project.cover]({ from, to })}</div>
     </div>
   );
 }
